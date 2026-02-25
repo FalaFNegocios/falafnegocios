@@ -1,0 +1,78 @@
+<%- include('partials/header') %>
+
+<section class="hero" id="hero">
+  <div class="logo-container">
+    <img src="/img/logo.png" alt="Falaf Negocios Logo">
+  </div>
+
+  <div class="hero-text">
+    <h1><%- titulo %></h1>
+    <p class="descripcion"><%- descripcion %></p>
+    <a href="#contacto" class="btn">Comenzar</a>
+  </div>
+</section>
+
+<section class="servicios" id="servicios">
+  <h2>Nuestros Servicios</h2>
+
+  <div class="cards">
+    <% servicios.forEach(servicio => { %>
+      <div class="card">
+        <h3><%- servicio.titulo %></h3>
+        <p><%- servicio.descripcion %></p>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="porque" id="porquenosotros">
+  <h2>¿Por qué elegir Fala<spann class="flip">F</spann> Negocios?</h2>
+
+   <div class="cards">
+    <% porquenosotros.forEach(porque => { %>
+      <div class="card">
+        <h3><%- porque.titulo %></h3>
+        <p><%- porque.descripcion %></p>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <h2>Contacto</h2>
+  <% if (typeof errores !== 'undefined' && errores.length > 0) { %>
+    <div class="error-box">
+      <% errores.forEach(error => { %>
+        <p><%- error.msg %></p>
+      <% }) %>
+    </div>
+  <% } %>
+  <h3>¿Quieres mejorar la tecnología de tu negocio?</h3>
+  <h3>Escríbenos y te ayudaremos.</h3>
+  <form action="/contacto" method="POST" class="contact-form">
+    <input type="text" name="nombre" placeholder="Tu nombre" 
+value="<%= datos ? datos.nombre : '' %>" required>
+
+    <input type="email" name="email" placeholder="Tu correo" 
+value="<%= datos ? datos.email : '' %>" required>
+
+    <textarea name="mensaje" placeholder="Tu mensaje" required><%= datos ? datos.mensaje : '' %></textarea>
+    <div class="cf-turnstile" data-sitekey="<%= turnstileSiteKey %>"></div>
+    <button type="submit">Enviar Mensaje</button>
+  </form>
+
+  <% if (typeof query !== 'undefined' && query.enviado) { %>
+    <p class="success">Mensaje enviado correctamente ✅</p>
+  <% } %>
+
+  <% if (typeof query !== 'undefined' && query.error) { %>
+    <p class="error">Hubo un error al enviar el mensaje ❌</p>
+  <% } %>
+
+  <div className="mt-8 space-y-2">
+          <p>📧 Correo: ventas@falafnegocios.com</p>
+          <p>📱 WhatsApp: +52 565 618 5233</p>
+        </div>
+</section>
+
+<%- include('partials/footer') %>
